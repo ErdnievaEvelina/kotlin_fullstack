@@ -42,7 +42,7 @@ public class ConsoleInterface {
         }
     }
     private void showMainMenu() {
-        System.out.println("\n=== Меню ===");
+        System.out.println("=== Меню ===");
         System.out.println("1. Книги");
         System.out.println("2. Пользователи");
         System.out.println("3. Заимствование книг");
@@ -69,7 +69,7 @@ public class ConsoleInterface {
     }
     private void addBook() {
         System.out.print("Ввести Id: ");
-        String isbn = scanner.nextLine();
+        String bookId = scanner.nextLine();
         System.out.print("Ввести Title: ");
         String title = scanner.nextLine();
         System.out.print("Ввести Author: ");
@@ -77,15 +77,15 @@ public class ConsoleInterface {
         System.out.print("Ввести Genre: ");
         String genre = scanner.nextLine();
 
-        Book book = new Book(isbn, title, author, genre);
+        Book book = new Book(bookId, title, author, genre);
         library.addBook(book);
         System.out.println("Книга успешно добавлена!");
     }
     private void removeBook() {
         System.out.print("Введите Id удаляемой книги: ");
-        String isbn = scanner.nextLine();
+        String bookId = scanner.nextLine();
 
-        if (library.removeBook(isbn)) {
+        if (library.removeBook(bookId)) {
             System.out.println("Книга успешно удалена!");
         } else {
             System.out.println("Книга не найдена или взята");
@@ -181,9 +181,9 @@ public class ConsoleInterface {
         System.out.print("Введите userID: ");
         String userId = scanner.nextLine();
         System.out.print("Введите  Id книги: ");
-        String isbn = scanner.nextLine();
+        String bookId = scanner.nextLine();
 
-        if (library.borrowBook(userId, isbn)) {
+        if (library.borrowBook(userId, bookId)) {
             System.out.println("Книга успешно занята");
         } else {
             System.out.println("Займ не удался! Проверьте лимиты пользователей.");
@@ -193,9 +193,9 @@ public class ConsoleInterface {
         System.out.print("Введите userID: ");
         String userId = scanner.nextLine();
         System.out.print("Введите Id книги: ");
-        String isbn = scanner.nextLine();
+        String bookId = scanner.nextLine();
 
-        if (library.returnBook(userId, isbn)) {
+        if (library.returnBook(userId, bookId)) {
             System.out.println("Книга успешно возвращена!");
         } else {
             System.out.println("Возвращение не удалось! Проверьте id книги и пользователя");
@@ -234,9 +234,9 @@ public class ConsoleInterface {
     }
     private void findBookByIsbn() {
         System.out.print("Введите Id книги: ");
-        String isbn = scanner.nextLine();
+        String bookId = scanner.nextLine();
 
-        Book book = library.findBook(isbn);
+        Book book = library.findBook(bookId);
         if (book != null) {
             System.out.println(book);
         } else {
